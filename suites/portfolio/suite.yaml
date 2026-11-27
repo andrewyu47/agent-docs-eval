@@ -1,0 +1,30 @@
+# Demo suite: Andrew Yu's portfolio site, used as the "docs".
+#
+# The docs file is the site's llms-full.txt. A copy lives next to this file
+# (docs-file.txt) so lint and the docs-file condition work offline. Refresh it
+# with: agent-docs-eval fetch-docs --suite suites/portfolio
+#
+# name must match this folder's name. Results are filed under it.
+name: portfolio
+
+docs_file:
+  url: https://andrewyu.app/llms-full.txt
+  path: docs-file.txt
+
+site:
+  # web-fetch may only open pages on this domain.
+  domain: andrewyu.app
+  start_url: https://andrewyu.app
+
+mcp:
+  # Read-only server with three tools: search_portfolio, get_case_study, list_work.
+  # Leave this block out if your site has no MCP server, and run without the
+  # mcp condition.
+  url: https://andrewyu.app/mcp
+
+tasks_dir: tasks
+
+system_prompt: |
+  You are a coding agent helping a developer. They will ask you a factual
+  question about Andrew Yu, a technical writer, and his published work.
+  Answer accurately. If you do not know, say so rather than guess.

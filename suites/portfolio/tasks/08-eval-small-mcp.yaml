@@ -1,0 +1,11 @@
+id: eval-small-mcp
+question: >-
+  In the docs eval Andrew Yu describes in his case study "The score that lied",
+  what share of runs passed for the small model when it reached the live docs
+  through MCP? Put only the percentage on the ANSWER line.
+grade:
+  # A number check would read "4.5" first in "Claude Haiku 4.5 passed 4% of
+  # runs", so this pattern looks for 4 followed by a percent sign or word.
+  # The large model scored 51% here, and web fetch gave the small model 18%.
+  - regex: "(?<![\\d.])4(\\.0)? ?(%|percent)"
+evidence: ["| Live docs through MCP | 4% | 51% |"]

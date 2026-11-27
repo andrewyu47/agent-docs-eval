@@ -1,0 +1,7 @@
+id: eval-large-model
+question: >-
+  Which Claude model was the large model in the docs eval Andrew Yu describes
+  in his case study "The score that lied"? Give the model name and version.
+grade:
+  - regex: "sonnet[ -]4[.-]6"
+evidence: ["Claude Sonnet 4.6 (the large model)"]

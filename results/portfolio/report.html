@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs eval report</title>
+<style>
+:root {
+  color-scheme: light;
+  --surface: #fcfcfb; --text: #0b0b0b; --text-2: #52514e; --rule: #dedcd5;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1b8a5a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --surface: #1a1a19; --text: #f0efec; --text-2: #c3c2b7; --rule: #3a3936;
+    --s1: #3987e5; --s2: #d95926; --s3: #2fae74;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1a1a19; --text: #f0efec; --text-2: #c3c2b7; --rule: #3a3936;
+  --s1: #3987e5; --s2: #d95926; --s3: #2fae74;
+}
+body { margin: 0; background: var(--surface); color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.5rem; margin: 0 0 4px; }
+h2 { font-size: 1.15rem; margin: 32px 0 4px; }
+p.meta { color: var(--text-2); margin: 0 0 24px; }
+.chart { width: 100%; height: auto; display: block; }
+.grid { stroke: var(--rule); stroke-width: 1; }
+.axis, .legend { fill: var(--text-2); font-size: 13px; }
+figcaption.axis, ul.details { color: var(--text-2); font-size: 14px; }
+.value { fill: var(--text); font-size: 13px; font-variant-numeric: tabular-nums; }
+.dot { stroke: var(--surface); stroke-width: 2; }
+.dot.s1 { fill: var(--s1); } .dot.s2 { fill: var(--s2); } .dot.s3 { fill: var(--s3); }
+.range { stroke-width: 2; stroke-linecap: round; }
+.range.s1 { stroke: var(--s1); } .range.s2 { stroke: var(--s2); } .range.s3 { stroke: var(--s3); }
+.hit { fill: transparent; }
+.mark:hover .dot { r: 7; }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-variant-numeric: tabular-nums; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+caption { text-align: left; color: var(--text-2); padding-bottom: 8px; }
+.warn { color: var(--text); border-left: 3px solid var(--s2); padding-left: 8px; }
+</style>
+</head>
+<body>
+<main>
+<h1>Results: portfolio</h1>
+<p class="meta">14 tasks x 3 runs. 336 graded answers. One task is 7 points, so treat a gap of less than two tasks as noise.</p>
+
+<figure>
+<svg viewBox="0 0 720 380" role="img" aria-labelledby="chart-title" class="chart">
+<title id="chart-title">Share of answers that passed, by condition and model</title>
+<line x1="56" x2="696" y1="324.0" y2="324.0" class="grid"/>
+<text x="48" y="328.0" class="axis" text-anchor="end">0%</text>
+<line x1="56" x2="696" y1="255.0" y2="255.0" class="grid"/>
+<text x="48" y="259.0" class="axis" text-anchor="end">25%</text>
+<line x1="56" x2="696" y1="186.0" y2="186.0" class="grid"/>
+<text x="48" y="190.0" class="axis" text-anchor="end">50%</text>
+<line x1="56" x2="696" y1="117.0" y2="117.0" class="grid"/>
+<text x="48" y="121.0" class="axis" text-anchor="end">75%</text>
+<line x1="56" x2="696" y1="48.0" y2="48.0" class="grid"/>
+<text x="48" y="52.0" class="axis" text-anchor="end">100%</text>
+<text x="136.0" y="348" class="axis" text-anchor="middle">No docs</text>
+<g class="mark"><title>small, No docs: 0% (0 of 42), runs 0% to 0%</title>
+<circle cx="125.0" cy="324.0" r="5" class="dot s1"/>
+<rect x="114.0" y="48" width="22" height="276" class="hit"/>
+<text x="117.0" y="328.0" class="value" text-anchor="end">0%</text>
+</g>
+<g class="mark"><title>large, No docs: 0% (0 of 42), runs 0% to 0%</title>
+<circle cx="147.0" cy="324.0" r="5" class="dot s2"/>
+<rect x="136.0" y="48" width="22" height="276" class="hit"/>
+<text x="155.0" y="328.0" class="value" text-anchor="start">0%</text>
+</g>
+<text x="296.0" y="348" class="axis" text-anchor="middle">Docs file</text>
+<g class="mark"><title>small, Docs file: 100% (42 of 42), runs 100% to 100%</title>
+<circle cx="285.0" cy="48.0" r="5" class="dot s1"/>
+<rect x="274.0" y="48" width="22" height="276" class="hit"/>
+<text x="277.0" y="52.0" class="value" text-anchor="end">100%</text>
+</g>
+<g class="mark"><title>large, Docs file: 100% (42 of 42), runs 100% to 100%</title>
+<circle cx="307.0" cy="48.0" r="5" class="dot s2"/>
+<rect x="296.0" y="48" width="22" height="276" class="hit"/>
+<text x="315.0" y="52.0" class="value" text-anchor="start">100%</text>
+</g>
+<text x="456.0" y="348" class="axis" text-anchor="middle">Web fetch</text>
+<g class="mark"><title>small, Web fetch: 93% (39 of 42), runs 86% to 100%</title>
+<line x1="445.0" x2="445.0" y1="48.0" y2="87.4" class="range s1"/>
+<circle cx="445.0" cy="67.7" r="5" class="dot s1"/>
+<rect x="434.0" y="48" width="22" height="276" class="hit"/>
+<text x="437.0" y="71.7" class="value" text-anchor="end">93%</text>
+</g>
+<g class="mark"><title>large, Web fetch: 100% (42 of 42), runs 100% to 100%</title>
+<circle cx="467.0" cy="48.0" r="5" class="dot s2"/>
+<rect x="456.0" y="48" width="22" height="276" class="hit"/>
+<text x="475.0" y="52.0" class="value" text-anchor="start">100%</text>
+</g>
+<text x="616.0" y="348" class="axis" text-anchor="middle">MCP</text>
+<g class="mark"><title>small, MCP: 100% (42 of 42), runs 100% to 100%</title>
+<circle cx="605.0" cy="48.0" r="5" class="dot s1"/>
+<rect x="594.0" y="48" width="22" height="276" class="hit"/>
+<text x="597.0" y="52.0" class="value" text-anchor="end">100%</text>
+</g>
+<g class="mark"><title>large, MCP: 100% (42 of 42), runs 100% to 100%</title>
+<circle cx="627.0" cy="48.0" r="5" class="dot s2"/>
+<rect x="616.0" y="48" width="22" height="276" class="hit"/>
+<text x="635.0" y="52.0" class="value" text-anchor="start">100%</text>
+</g>
+<circle cx="61" cy="20" r="5" class="dot s1"/>
+<text x="72" y="24" class="legend">small (claude-haiku-5-5)</text>
+<circle cx="277" cy="20" r="5" class="dot s2"/>
+<text x="288" y="24" class="legend">large (claude-opus-5-5)</text>
+</svg>
+<figcaption class="axis">Dots are the share of all graded answers that passed. A vertical bar shows the lowest and highest single run, which says only how much reruns moved.</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<caption>The same numbers as a table.</caption>
+<thead><tr><th>Condition</th><th>small (claude-haiku-5-5)</th><th>large (claude-opus-5-5)</th></tr></thead>
+<tbody>
+<tr><td>No docs</td><td>0% (0/42) [0% to 0%]</td><td>0% (0/42) [0% to 0%]</td></tr>
+<tr><td>Docs file</td><td>100% (42/42) [100% to 100%]</td><td>100% (42/42) [100% to 100%]</td></tr>
+<tr><td>Web fetch</td><td>93% (39/42) [86% to 100%]</td><td>100% (42/42) [100% to 100%]</td></tr>
+<tr><td>MCP</td><td>100% (42/42) [100% to 100%]</td><td>100% (42/42) [100% to 100%]</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="details">
+<li>small, No docs: 0 did not finish; 0 refusals; 0 with no ANSWER: line.</li>
+<li>small, Docs file: 0 did not finish; 0 refusals; 0 with no ANSWER: line.</li>
+<li>small, Web fetch: 0 did not finish; 0 refusals; 0 with no ANSWER: line; 18 tool results were errors; 3 cells with no successful tool result.</li>
+<li>small, MCP: 0 did not finish; 0 refusals; 0 with no ANSWER: line; 0 tool results were errors; 0 cells with no successful tool result.</li>
+<li>large, No docs: 0 did not finish; 0 refusals; 0 with no ANSWER: line.</li>
+<li>large, Docs file: 0 did not finish; 0 refusals; 0 with no ANSWER: line.</li>
+<li>large, Web fetch: 0 did not finish; 0 refusals; 0 with no ANSWER: line; 0 tool results were errors; 0 cells with no successful tool result.</li>
+<li>large, MCP: 0 did not finish; 0 refusals; 0 with no ANSWER: line; 0 tool results were errors; 0 cells with no successful tool result.</li>
+</ul>
+<h2>By task</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Task</th><th>Model</th><th>No docs</th><th>Docs file</th><th>Web fetch</th><th>MCP</th></tr></thead>
+<tbody>
+<tr><td>current-role</td><td>small</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>current-role</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>dojo-intensive-size</td><td>small</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>dojo-intensive-size</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>dojo-lessons</td><td>small</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>dojo-lessons</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>dojo-people-taught</td><td>small</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>dojo-people-taught</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>dojo-videos</td><td>small</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>dojo-videos</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>eval-large-model</td><td>small</td><td>0/3</td><td>3/3</td><td>2/3</td><td>3/3</td></tr>
+<tr><td>eval-large-model</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>eval-large-no-docs</td><td>small</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>eval-large-no-docs</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>eval-small-docs-file</td><td>small</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>eval-small-docs-file</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>eval-small-mcp</td><td>small</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>eval-small-mcp</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>eval-total-runs</td><td>small</td><td>0/3</td><td>3/3</td><td>2/3</td><td>3/3</td></tr>
+<tr><td>eval-total-runs</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>ix-council-writers</td><td>small</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>ix-council-writers</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>pinecone-start</td><td>small</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>pinecone-start</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>sage-award</td><td>small</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>sage-award</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+<tr><td>workshop-name</td><td>small</td><td>0/3</td><td>3/3</td><td>2/3</td><td>3/3</td></tr>
+<tr><td>workshop-name</td><td>large</td><td>0/3</td><td>3/3</td><td>3/3</td><td>3/3</td></tr>
+</tbody>
+</table>
+</div>
+</main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+# Widget API
+
+The Widget API listens on port 8089. Authenticate with a bearer token.
+Basic Auth was retired in February 2026.
+
+A free account can create 250 widgets. Each widget name is up to 64 characters.
+The list endpoint returns 1,000 results per page.

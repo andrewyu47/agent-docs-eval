@@ -1,0 +1,6 @@
+id: current-role
+# The docs name two current roles, so the question asks about one employer.
+question: What is Andrew Yu's job title at Salesforce?
+grade:
+  - all_of: ["lead technical writer"]
+evidence: ["He is Lead Technical Writer at Salesforce"]

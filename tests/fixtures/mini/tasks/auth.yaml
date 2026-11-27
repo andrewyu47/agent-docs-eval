@@ -1,0 +1,6 @@
+id: auth
+question: How do you authenticate to the Widget API?
+grade:
+  - all_of: ["bearer token"]
+  - none_of: ["basic auth"]
+evidence: ["Authenticate with a bearer token"]

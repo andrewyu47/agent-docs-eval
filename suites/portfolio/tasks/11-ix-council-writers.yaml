@@ -1,0 +1,8 @@
+id: ix-council-writers
+question: >-
+  How many technical writers did Andrew Yu teach to use generative AI through
+  the IX AI Council he founded at Splunk? Put only the number on the ANSWER line.
+grade:
+  # The docs say "60+", and the first number in "60+" is 60.
+  - number: 60
+evidence: ["taught 60+ technical writers to use it"]

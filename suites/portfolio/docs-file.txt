@@ -1,0 +1,496 @@
+# Andrew Yu
+
+Andrew Yu teaches people what AI can actually do, then builds the labs and demos that let them do it without him in the room.
+
+Andrew Yu is a technical writer and AI educator in Seattle. He is Lead Technical Writer at Salesforce and Director of AI Enablement at Claude Dojo, a nonprofit where he and his fellow instructors have taught 103 people to build with Claude Code. Before that he wrote developer documentation at Pinecone and led a content strategy team at Splunk. He studied English at UC Berkeley, and he builds every day with Claude Code.
+
+# Work
+
+## I helped teach 103 people to build with Claude Code
+URL: https://andrewyu.app/work/claude-dojo
+Where: Claude Dojo. Role: Director of AI Enablement. When: 2026 to present.
+Outcome: About 70 of the 103 came to one two-day intensive in July 2026, at mixed skill levels. The work was hands-on, on their own laptops: first a resume-tailoring Skill, then a tool from their own work.
+Numbers: 49 lessons in the curriculum I co-authored; 46 lesson videos; 2 of my sessions on video: the Skill plenary and the capstone kickoff
+
+The room and the library
+
+Claude Dojo is a nonprofit that teaches people to build with Claude Code. It is independent of Anthropic. In July we had about 70 people at mixed skill levels, and if setup stalled, the rest of the weekend would turn into a demo.
+
+The curriculum had its own problem. I co-authored it: 49 lessons on a ladder of eleven rungs, each lesson a short explainer to read or a prompt to copy and run, with 46 lesson videos. It is a deep, self-paced library, and two days in one room cannot cover it.
+
+To earn the top rung, you ship a working project and publish a 500 to 1,000 word write-up or a 2 to 3 minute demo video. Private work does not count, and slides do not count.
+
+Two days, one track
+
+For the intensive on July 11 and 12, 2026, we pulled one guided track out of that library. Setup happened in the room on Day 1: after the opening talks, everyone installed Claude Code and had Claude interview them to write a context file.
+
+In my plenary I showed the resume-tailoring Skill I use myself, live in my own terminal, and gave the room the same build: have Claude interview you into one long master resume, pick an output format, and save that format as a Skill. After that you tell it what came out wrong and run it again. I was teaching that loop, and the resume was only the example.
+
+Sub-agents and agent fleets were shown on Day 1 as a preview, and the hands-on build stayed with one agent. Anyone who wanted more had the rest of the ladder.
+
+The capstone
+
+I opened it with one assignment: build a tool that proves you can do the job. For the capstone, people picked a real task, had Claude make mock data, and started building that evening in plan mode. The last step on Day 2 was to make the tool shareable and write one paragraph about it: the task, what you built, the result. That paragraph doubles as an interview answer.
+
+A rap for the fifteen terms
+
+Fifteen new terms are hard to keep in your head on your first day with a new tool. So I made a rap with Claude that counts off the fifteen Claude Code terms a beginner meets first, in the order a learner meets them. I gave Claude the term list and the prompts, and Claude drafted and revised the lyrics. We played it for the room on Day 1, and I walked through the prompts that made it.
+
+Play it with the lyric sheet
+
+What I can show
+
+I have no survey results to show, so this page cites none. What I can show is a recording of me opening the capstone and the order the two days ran in.
+
+Watch the capstone opening, 55 seconds
+
+## The score that lied
+URL: https://andrewyu.app/work/the-score-that-lied
+Where: Pinecone. Role: Technical Writer (contract). When: 2026.
+Outcome: A curated docs file took the small model from 11% to 89% on 15 real developer tasks. I found that out at Pinecone only after scrapping the readiness score I had built first.
+
+The wrong first answer
+
+The question was whether our docs were ready for AI agents. My first answer was a score that rated how agent-ready a doc page looked.
+
+My manager asked why I trusted it. I did not have a good answer. The score measured whether a page looked right to me, not whether an agent could use it to get work done. I had built it, which made me the last person likely to question it. I scrapped it.
+
+What I built instead
+
+An eval that asks coding agents to do real Pinecone work and checks whether the code they write runs. Pass or fail, no partial credit.
+
+There are 15 developer tasks, such as creating an index or migrating a legacy one. Each task runs under four conditions:
+
+1. No docs. The agent works from what it already knows.
+2. A curated docs file. One short page that shows the right way to do common tasks.
+3. The live docs, through MCP.
+4. The live docs, through web fetch, the way a browser would load them.
+
+Every task ran three times per condition on two models, Claude Haiku 4.5 (the small model) and Claude Sonnet 4.6 (the large model). That is 360 runs.
+
+What happened
+
+Each cell is the share of 45 runs that passed: 15 tasks, three runs each.
+
+| Condition | Small model | Large model |
+| :--- | ---: | ---: |
+| No docs | 11% | 84% |
+| Curated docs file | 89% | 100% |
+| Live docs through MCP | 4% | 51% |
+| Live docs through web fetch | 18% | 84% |
+
+The docs file was the only condition that clearly helped. The small model went from 5 passing runs out of 45 to 40 out of 45. The large model went from 84% to every run passing.
+
+The live docs did not help. Through MCP, both models did worse than with no docs at all. Through web fetch, the large model scored exactly what it scored with nothing, and the small model gained seven points.
+
+None of this says the live docs were badly written. They were written for people browsing a site, and they do that job. The docs file carries the same knowledge in a shape an agent can apply directly.
+
+What it taught me
+
+The shape of what an agent reads mattered more than the channel it arrived through. The two channels did differ from each other, but the better one got the small model to 18%. The same knowledge in a different shape got it to 89%. My recommendation was to bring the patterns from the docs file into the regular docs, so an agent lands on them whatever route it takes.
+
+The small model gained the most. The large model already knew most of the answers. The small model knew almost none of them, and one page took it to nearly all. If more agent work runs on small models, that gap is where the writing pays off.
+
+I built a score, liked it, and did not check it against real work until my manager asked the obvious question.
+
+I later presented this work in my Salesforce interviews.
+
+## Who owns an agent skill after it ships
+URL: https://andrewyu.app/work/salesforce
+Where: Salesforce. Role: Lead Technical Writer. When: Jul 2026 to present.
+Outcome: I proposed an ownership model for agent skills at Salesforce: the docs are the source, and evals run with and without the docs are the proof.
+
+The gap
+
+An agent skill is a document. It is instructional Markdown that teaches an agent how to help someone use software. Skills are cheap to write, so they multiply, and the hard question comes after one ships: who keeps it right? When a product changes, the docs get updated. The skill that says the same thing in a different file often does not, and the agent reads the skill.
+
+I work on a three-person innovation team that ships quickstarts, starter kits, agent skills, and demos for developers. That work sits right on this gap, so I wrote down how I think it should be closed. This page describes the idea in general terms and carries no internal detail.
+
+What I proposed
+
+Source. A skill should come from the same guidance that feeds the docs, owned by the same writer, so the two cannot drift apart.
+
+Proof. Run a realistic developer task with the skill and without it, and compare. If the skill does not change the outcome, it is not earning its place. Building evals like this is part of my job, along with agentic workflows. The method is the one from my Pinecone eval: The score that lied.
+
+Why the description is writing work
+
+A skill's description is the part people skim past, and it matters most. It is what the model reads to decide whether to use the skill at all. A vague description means a good skill never loads, or loads for the wrong task. Getting it right means naming the task the way a developer would ask for it and drawing a clear line around what the skill does not cover. Technical writers already do that with page titles and summaries.
+
+What I teach coworkers
+
+I teach AI to the people I work with and give lightning talks. I start with the boring, repeatable parts of the job, because that is where people see time come back first. Then I teach the loop: give the agent a clear goal and a way to check its own work, and let it try, check, and try again until it succeeds or needs a person.
+
+Beyond the team, I work on AI strategy and on how the writer role changes for my organization, and I have pitched that work to my VP.
+
+## SAGE
+URL: https://andrewyu.app/work/sage
+Where: Splunk. Role: Project lead. When: Between 2020 and 2026.
+Outcome: A hackathon project at Splunk: draw a box around any part of a product screen, and an agent answers from the docs beside it.
+Numbers: People's Choice award at an AI hackathon; 2nd place overall at the same hackathon
+
+What it does
+
+SAGE stands for Selection Agent with Guided Explanations. In a complex enterprise dashboard, a user runs into a metric, a chart, or an abbreviation they do not understand. Instead of typing a question into a chatbot, they draw a box around it. SAGE captures the DOM and HTML context of the box, retrieves the matching documentation, and answers in a popup next to the element.
+
+I led the project and designed the architecture. It won the People's Choice Award and placed second overall at an AI hackathon.
+
+The problem
+
+I call these moments paper cuts. A confused user opens a new tab to search the docs, asks a teammate, or stops using the feature. The product team hears about it later in a support ticket, often weeks after the frustration, and a ticket rarely says which button or label caused it.
+
+What the product team would get
+
+The design also serves the product team. Each box would be logged as an analytics event in Pendo, and together the boxes would map where people stop to ask: the button, label, or chart they had to ask about. An ordinary heatmap records only clicks.
+
+From repeated questions to a ticket
+
+When one element draws enough questions, such as "What does Health Score mean?", a threshold rule in the design opens a Jira ticket with the element ID, how often it was boxed, and the topics of the questions. The backlog would then fill with fixes that have a count behind them.
+
+The Pendo and Jira steps were designed, not built.
+
+## DocOps Governance Workbench
+URL: https://andrewyu.app/work/docops-governance-workbench
+Where: Splunk. Role: Designer and builder. When: Repository created December 2025.
+Outcome: At Splunk I built a workbench that checks developer docs against the live API spec and the style guide, then hands back a corrected draft and a pull request comment.
+
+What it catches
+
+The workbench flags deprecated authentication in code samples before it reaches production docs, and in CI it blocks a GitHub pull request that fails the check.
+
+The problem
+
+In our developer docs, errors kept getting through. Code examples used deprecated patterns, like Basic Auth where the API now expects tokens, and writers cited the wrong facts, like port 80 when the API listens on 8089. Holding one consistent voice across many contributors by hand was also out of reach.
+
+A linter catches syntax, and none of these are syntax errors. The first two are errors of fact, and catching them takes a tool that knows the platform.
+
+How it works
+
+Every draft goes through a router that sends it to two engines.
+
+The logic engine uses MCP to connect to the live API specification. It looks up the parameters the draft mentions, checks ports, versions, and methods, and runs a security scan on the code.
+
+The style engine uses retrieval. It pulls the relevant rules from our PDF style guide out of a vector database, then checks voice and terminology against them.
+
+Both engines feed one diff generator. What comes out is a corrected draft, a visual diff of every change, a log that tags each fix as logic, security, or style, and a comment ready to post on the pull request.
+
+The workbench in a browser. On the left, the Splunk Enterprise protocol is selected with two MCP servers connected and a slot to upload a style guide PDF. In the center, a Python draft connects on port 80 with a hard-coded admin password. Below it, the audit diff changes the port to 8089 and replaces the password with a token, and a governance log lists five auto-fixed issues tagged logic, security, and style.
+
+Trying it
+
+I built the front end in Streamlit and the orchestration in LangChain. The prototype runs on sample Splunk Enterprise data. You pick the product, paste a draft that uses port 80 and Basic Auth, and run the audit. The workbench returns the fixed code, a newer version number where the draft named a retired one, and a line in the log explaining each change.
+
+What it was for
+
+I built it so the expensive part of review, checking facts, would move to the tool. A reviewer would still read every page, without having to go look up the port.
+
+## IX AI Council
+URL: https://andrewyu.app/work/ix-ai-council
+Where: Splunk. Role: Founder and council lead. When: Between 2020 and 2026.
+Outcome: I founded the council that brought generative AI into Splunk's Information Experience organization and taught 60+ technical writers to use it.
+Numbers: 25% higher content velocity through generative AI workflows; 0 legal or compliance incidents in the pilot
+
+What changed
+
+When generative AI arrived, the Information Experience (IX) organization at Splunk had to scale content without adding headcount. I founded the IX AI Council to do that safely. It set tool policy and taught the writers to use the tools, working between engineering, product, and content.
+
+Where we started
+
+Writers were trying unapproved tools on their own, which was a security risk, and many of them feared AI would replace them. We also had a mandate to use AI with no standard for how to use it on documentation.
+
+Approved tools and a data policy
+
+We moved from everyone picking their own tool to an approved set. I audited enterprise tools against our security and style requirements, and the council published a Red, Yellow, Green policy for which data could go where. One rule did most of the work: no proprietary code in public LLMs.
+
+Prompts kept like code
+
+I set up a shared library of system prompts, so writers could review and reuse prompts the way engineers handle code. That gave 60+ people the same starting point and made the tone of AI drafts consistent across the team.
+
+The review workflow
+
+In the workflow, AI drafts and a writer edits. Raw information goes to an AI agent, which produces a draft. A writer reviews it. A rejected draft goes back to the agent for another pass. An approved one gets a style and tone polish and is published to the docs portal.
+
+Nothing reaches the portal without a person approving it. That was also my answer to the writers who feared AI would replace them.
+
+What the writers could do
+
+Writers drafted with approved AI tools inside the publishing pipeline, and they knew which data could go into which tool.
+
+## QuickRamp
+URL: https://andrewyu.app/work/quickramp
+Where: Co-founded startup. Role: Co-founder and engineer. When: Repository created April 2026.
+Outcome: QuickRamp writes a day-by-day onboarding plan for a new hire at a small medical clinic, streaming it in seconds, with competency checks a supervisor can run.
+Numbers: 6 clinic roles, from medical assistant to office manager; 12 medical specialties
+
+The problem
+
+At a small clinic, a new medical assistant shadows someone for a week, absorbs what they can, and then starts patient care. There is no plan, and no way to tell whether they learned the EHR workflow or only watched someone else use it. New hires perform tasks they were shown once and never checked on, and managers spend hours writing training checklists that get reused badly. Enterprise healthcare has learning management systems, and a small practice has a clipboard.
+
+What the manager gets
+
+The manager fills in a short form: the role (MA, PA, NP, front office, billing, or office manager), the specialty (family medicine, urgent care, pediatrics, and others), the hire's experience level, and how long training should run. They can set the level of detail and weight the plan toward clinical skills, EHR training, or compliance.
+
+The plan comes back with a checklist for before day one and daily tasks and learning objectives grouped by week. It also has competency scenarios a supervisor runs to confirm the hire knows the material, and success metrics with target timelines and red flags. The manager checks off tasks as the hire completes them, and progress is saved between sessions.
+
+Decisions I made
+
+Each clinic gets its own retrieval. Every signed-in user gets an isolated Pinecone Assistant. When a clinic uploads its procedures or EHR guides, the generator pulls from them, so a plan for a clinic on eClinicalWorks reads differently from one on Epic.
+
+Haiku, not Sonnet. Writing a plan is a structured writing task, not a hard reasoning problem, so I used Claude Haiku 4.5. Streaming puts the first lines on screen right away.
+
+One free plan before signup. Anyone gets one plan per browser without an account, and unlimited plans with a free one. Clinic managers are not early adopters, so the first plan had to cost them nothing.
+
+No patient data. Plans are generated without any personal information, and the prompt tells the model to keep it that way.
+
+Where it stands
+
+QuickRamp is in validation. The goal is to get it into 10 to 20 clinics through my co-founder's clinical network. Paid tiers with progress emails and a dashboard for managers overseeing several hires are next.
+
+## Fold
+URL: https://andrewyu.app/work/fold
+Where: Personal project. Role: Solo builder. When: Repository created April 2026.
+Outcome: Student organization leaders paste in a messy list of names and handles, and Fold turns it into a clean roster they can question in plain English, such as who came to the last three events but not this week.
+
+I built Fold with Claude Code for leaders who are not data analysts. This page describes the first version, the one in the public demo and repository.
+
+The problem
+
+Student organization leaders collect attendance however it arrives: a messy paste from a sign-in sheet, Instagram handles on a napkin, names half remembered after the fact. It ends up in spreadsheets and group chats, and in Notion docs nobody updates after week three. When a leader asks "who came to the last three events but went quiet this week?", nobody has the answer in one place.
+
+What it does
+
+Intake
+
+A leader pastes whatever they collected: names, phone numbers, Instagram handles, in whatever shape a co-leader wrote them down. Claude turns that into structured student records and checks for duplicates in the same pass, so a typo does not create a phantom freshman.
+
+Events and attendance
+
+A leader creates an event and marks who came with a quick-add form. The event page then shows who was there for the first time and who invited whom.
+
+Students
+
+Each person on the roster carries their own history: how often they come, who brought them, who they have brought, and every attempt to reach them. A Gone Cold tab lists anyone who has not shown up in 30 days or more.
+
+Funnel
+
+People move through stages from new to engaged. A sweep moves them between stages based on attendance, and filters show stale responses, missing follow-ups, and people stuck in one stage too long.
+
+Rides
+
+Carpools are their own records. A leader assigns drivers and riders within seat limits, with separate sessions for the trip there, the trip back, and Sunday morning.
+
+Questions in plain English
+
+A leader asks for "all freshmen who were invited by someone" and gets a table back. The model turns the question into a query that is validated against the schema before it runs.
+
+Under the hood
+
+Fold is a Next.js 15 app on the App Router, in TypeScript end to end, with data in Turso, a hosted SQLite, and Drizzle ORM for the schema and migrations. Claude handles parsing and insights, called from server actions so the prompts and parsing logic stay on the server.
+
+## YouTube content pipeline
+URL: https://andrewyu.app/work/youtube-content-pipeline
+Where: Personal project. Role: Solo builder. When: Repository created February 2026.
+Outcome: A pipeline that turns one long-form video into captioned vertical shorts matched to what is trending on YouTube, for about $0.08 a run. A second pipeline researches what to film next.
+Numbers: 28 scripts, from transcription to rendering; $0.36 saved per video by transcribing locally
+
+The problem
+
+A media team wanted more YouTube Shorts. Finding three or four short-worthy moments in a 45-minute video took longer than recording the video. Working out what was trending meant hours of scrolling with nothing written down. Clips analyzed last month were forgotten, and trends spotted two weeks ago were not tracked.
+
+Two pipelines, one dashboard
+
+The shorts pipeline takes a raw video file and produces vertical shorts (9:16, 1080 by 1920) with titles, descriptions, and styled captions. It runs in five steps: transcribe, analyze, scout trends, match clips to trends, and render.
+
+The research pipeline scrapes what is performing on YouTube now, clusters the openings, and writes a filming plan with scripted hooks and talking points.
+
+Matching clips to trends
+
+The first version matched clips to trending topics by keyword, and it was bad. "Trust Through Time" matched "Pizza On Time." Keywords cannot see that a clip about spiritual blindness belongs next to a trending video about cognitive biases.
+
+I replaced it with three layers that trade cost for accuracy. Pinecone embeddings narrow 200+ trending shorts to about 20 candidates per clip. Claude Haiku makes a quick yes or no call to remove false positives. Claude Sonnet scores the pairs that survive on theme, audience overlap, and angle. Matching stays under $0.10 per run.
+
+Details that mattered
+
+Transcription runs locally with faster-whisper instead of the OpenAI API. That saves $0.36 per video and keeps the footage on the machine.
+
+A vertical crop has to follow the speaker. Haar cascades failed on low-light footage, so I switched to MTCNN face detection in PyTorch, with a center crop as the fallback when it loses the face.
+
+Captions are rendered as ASS subtitles in four styles and burned in by FFmpeg with hardware-accelerated encoding.
+
+Pinecone also works as memory. Past clips stay searchable, and duplicates across videos get caught.
+
+It deploys on Modal with two images, a light one of about 500 MB for the web API and a heavy one of about 4 GB for GPU transcription. Both scale to zero when idle, and the same scripts run on a laptop or in the cloud.
+
+The dashboard
+
+A FastAPI and Next.js 15 dashboard runs both pipelines. It streams live logs over server-sent events and has browsers for clips, trending shorts, match scores, and finished shorts.
+
+## Pinecone Search docs
+URL: https://andrewyu.app/work/pinecone-search-docs
+Where: Pinecone. Role: Technical Writer (contract). When: Feb 2026 to Jul 2026.
+Outcome: As sole author, I wrote the Search SDK and API reference for Pinecone's vector database so that a developer reading a page and an AI assistant retrieving one section each get a complete answer.
+
+The work
+
+Pinecone's Search docs are the SDK and API reference for querying its vector database. I was the sole author during my contract. Engineering supplied code samples and checked technical accuracy, product set the scope and audience, and other writers kept style and structure consistent with the rest of the site.
+
+Two readers
+
+Developers read these pages, and so do the AI assistants that answer developers' questions for them. An assistant does not read a page top to bottom. It retrieves a chunk.
+
+So I structured every page so that a single retrieved section is a complete answer that does not waste tokens, and so that a developer scanning the same page still finds what they came for. Headings, examples, and metadata are written to be retrieved as well as read.
+
+How I worked on the release
+
+For the full-text search rollout, I started in the source code and the recent pull requests to see what had changed. The hard part was structure. Customers needed to see which tool to reach for at each level of complexity, and that decision shapes every page that follows. I checked the plan with the engineer who built the feature before I wrote the draft.
+
+Then I drafted with structured headings and metadata and shipped through pull request review, where engineering, product, and other writers each weighed in before anything merged.
+
+What I would change
+
+I would put runnable examples on the page instead of linking out to a notebook, so a developer could run a first query without leaving the docs.
+
+# Lessons
+
+## How an agent actually works
+URL: https://andrewyu.app/teaching/agent-loop
+Idea: An agent is a model in a loop that can ask for tools, and your code runs the loop.
+
+An agent is a model in a loop that can ask for tools. The model never runs anything. Your code keeps a list of messages, sends it, reads the reply, runs whatever tool the reply asks for, and sends the list again.
+
+This lesson steps through one run with the Claude API, message by message. The question was "Has Andrew taught Claude Code to a live room?" and the model had three tools that search this site.
+
+The run, step by step
+
+1. A person asks a question. Your code starts a list with it as messages[0], with role user. On a plain Messages API request like this one, that list is the only memory the conversation has.
+2. Your code sends the list to the model. In these requests the system prompt and the tool definitions go in their own fields, system and tools, beside the list. Neither one is a message.
+3. The model replies with a request, not a result. The reply holds a tool_use block that names search_portfolio and gives an input, and it ends with stop_reason tool_use. Your code adds the reply to the list as messages[1].
+4. Your code runs the tool, because it is a tool you defined. It adds the result as messages[2]: a message with role user that carries a tool_result block, matched to the request by id.
+5. Your code sends the whole list again, all three messages. The model kept nothing from the first trip, so this request costs 1,794 input tokens, against 894 on trip 1. Prompt caching can make the repeated part cheaper.
+6. The reply ends with stop_reason end_turn. Your code stops looping and hands the answer to the person. If they ask a follow-up, your code adds this reply to the list first, as messages[3].
+
+Check yourself
+
+On the second trip, how many messages does your code send? All three. The model keeps nothing between trips, and on a plain request like these your code sends the whole list every time.
+
+A reply ends with stop_reason tool_use. Who runs the tool? Your code does, and then it sends the list again.
+
+If it fails
+
+The model did not run the search, and it cannot. Its reply only names a tool and an input. If your code never runs it, the model never gets an answer: the next request must carry a tool_result for that id, or the API rejects it. That holds for tools you define, like search_portfolio. Anthropic's server tools, such as web search and code execution, run on Anthropic's side and come back already done. The model still runs nothing itself.
+
+The model does not remember the conversation either. On a plain request, the conversation lives in the list your code keeps. Drop a message from the list and, as far as the model knows, it never happened. Some platform features, such as message threads or Managed Agents, keep the list on Anthropic's side instead. Something still has to keep it.
+
+How these runs were made
+
+Each run is a real exchange with the Claude API, saved exactly as sent and received. The loop that made them was built with Claude Code, with no agent framework, and is written out in full in scripts/record-traces.mjs. A loop for real use also checks for the stop reasons these runs never hit: max_tokens, refusal and pause_turn.
+
+Next
+
+The same three tools are open to any MCP client. Lab 03 shows how to connect one and ask this site a question.
+
+## Ask this site a question
+URL: https://andrewyu.app/teaching/connect
+Idea: This site is also an MCP server, so you can connect an AI client to it and ask about my work.
+
+This site is an MCP server at https://andrewyu.app/mcp. Connect a client to it and ask about my work. It answers from the pages on this site and gives you the link to each one.
+
+The server is read-only. Its tools can reach this site's published pages and nothing else, and none of them can change anything. It needs no sign-in and no key.
+
+Connect Claude Code
+
+In a terminal, run claude mcp add --transport http andrewyu https://andrewyu.app/mcp. Then run claude mcp list and check that the andrewyu line says Connected.
+
+Connect the Claude apps
+
+Open Customize, then Connectors. Click + Add, then Add custom connector. Name it, paste the address, and click Continue. Review the settings Claude detected and click Continue. Under Authentication, choose No sign in, leave Request headers empty, and click Add. In a chat, open the + menu, then Connectors, and switch it on.
+
+On a Team or Enterprise plan, an Owner or Primary Owner adds it first under Organization settings, then Connectors. After that, each person switches it on.
+
+Questions worth trying
+
+- What did Andrew's docs eval find? Say which model each number belongs to.
+- List Andrew's case studies and tell me which ones are about teaching.
+- How many people has Andrew taught to build with Claude Code? Give me the page that says so.
+
+The model decides which tool to ask for and when. Claude Code then calls the server from your machine, and the Claude apps call it from Anthropic's servers. Claude Code may first look up the server's tools by name before it calls one.
+
+The tools
+
+search_portfolio returns up to five passages from across the site, each with its page. get_case_study returns the full text of one case study. list_work lists every case study with its slug and outcome.
+
+What MCP is
+
+MCP, the Model Context Protocol, is a shared way for an AI app to use tools that live somewhere else. The server publishes a list of tools. When the model asks for one, your app calls the server and passes the answer back. Claude Code calls it from your machine, and the Claude apps call it from Anthropic's servers. The model itself never runs anything.
+
+## Fifteen Claude Code terms, in one song
+URL: https://andrewyu.app/teaching/fifteen-terms
+Idea: A rap I made with Claude for Claude Dojo that counts off the fifteen Claude Code terms a beginner meets first, in the order you meet them.
+
+Fifteen new terms are hard to keep in your head on your first day with a new tool. So I made a rap with Claude for the people in Claude Dojo that counts off the fifteen Claude Code terms a beginner meets first, from the terminal to work surfaces, in the order a learner meets them. We played it for the room on Day 1 of the two-day intensive in July 2026, and then I walked them through the prompts that made it.
+
+The lesson page plays the song with a lyric sheet that follows it: the current verse is printed large, and the line being rapped is marked. Every term is also printed on the page, with its definition and its verse, for reading with the sound off. It ends with a five-question check.
+
+How it was made
+
+I supplied the term list and the prompts, and Claude drafted and revised the lyrics. The shape came from a homemade hotkeys rap I had seen. I built a cheap proof of concept first, with slides made in code and my cloned voice reading over a drum loop, and generated the polished track with Suno from the lyrics only after the content was locked. The video is slides and word cards built with Claude Code and put together with ffmpeg.
+
+I asked whether the video could recreate the faces of the real people in the video that inspired it. Claude declined, because those people are private individuals, several of them children, who never agreed to it. I took the no, and the video uses original cards instead. A good AI workflow includes hearing "no" sometimes.
+
+Lyrics drafted by Claude from Andrew Yu's term list and prompts. Music generated with Suno from those lyrics. Video built with Claude Code.
+
+The fifteen terms
+
+1. Terminal. The window where you type commands. Typing commands there is using the CLI, the command-line interface. Claude Code started there, and it also runs in VS Code, JetBrains, the desktop app, and the web.
+2. Agent. More than a chatbot. You give it a goal, and it opens your files and does the work to see it through.
+3. Token. A little bit of text. Your words get chopped into tokens, and every token is billed, so tight prompts cost less.
+4. Context window. Claude's working memory for a session: the conversation, the files it read, and your standing instructions. When it fills up, Claude Code summarizes the early part, so details can drop out. Run /compact yourself, or start fresh with /clear when you switch tasks.
+5. CLAUDE.md. A file of your rules that Claude reads every session, so you write them down once.
+6. Plan mode. Claude writes out every step first and changes nothing until you give it the green light.
+7. Checkpoints. Save points, one for each prompt you send. Press Esc twice or run /rewind to roll Claude's file edits back to one. They do not undo what a shell command changed, so keep using git.
+8. Effort level. How deeply Claude thinks. Turn it up for hard problems, knowing that deeper takes longer and costs more.
+9. Skills. A workflow on repeat: a recipe Claude follows for one kind of job, such as security or design.
+10. Plugin. A bundle you install in one step from a marketplace. It can hold skills, hooks, subagents, and MCP servers.
+11. MCP. The Model Context Protocol: one standard way to plug tools and systems into Claude.
+12. Connector. MCP in action: a hookup to an app like Gmail, Calendar, Slack, or Drive, so Claude can reach it.
+13. Hook. An automatic move. You set it up once, and a trigger fires it without you asking.
+14. Subagents. Helpers the main agent hands work to, such as one running the tests while another reads the code.
+15. Work surfaces. The places you use Claude. In the Claude app those are Chat, Cowork, and Code. Claude Code itself runs on several surfaces: the terminal, VS Code, JetBrains, the desktop app, and the web.
+
+# Writing
+
+## LeCun, Lewis, and the Limits of Language
+URL: https://www.linkedin.com/pulse/lecun-studied-llms-i-cs-lewis-both-learned-limits-language-andrew-yu-kogmc/
+Language models hallucinate because they never feel the error signal a person feels when words fail to fit the world.
+
+I gave a lightning talk at Splunk in 2022 called "The Limitations of Language," without knowing that Jacob Browning and Yann LeCun had published "AI and the Limits of Language" a few months before. This essay traces both arguments to where they agree.
+
+Browning and LeCun's argument is about compression. Text is a low-bandwidth medium, and it strips fidelity from the reality it describes. C.S. Lewis reaches the same conclusion by a different road in his essay "Transposition." I connect the two through Roland Barthes, Thomas Kuhn, and a paper I wrote at UC Berkeley.
+
+The claim that is mine is about hallucination. When a person's words fail to capture what they mean, they feel it. Call it the error signal. A language model cannot feel that signal, and a hallucination is its absence. The essay closes with a brief look at knowledge graphs as one place to start.
+
+# Timeline
+
+- 2012 to 2014: University of California, Berkeley. B.A. English.
+- Undated: Product Management Specialization (Darden)
+- Undated: Databricks certification
+- Jul 2026 to present: Lead Technical Writer, Salesforce. I am on a three-person innovation team that ships quickstarts, starter kits, agent skills, and demos for developers.
+- 2026 to present: Director of AI Enablement, Claude Dojo. Claude Dojo is a nonprofit. With the other instructors I have taught 103 people to build with Claude Code.
+- Feb 2026 to Jul 2026: Technical Writer (contract), Pinecone. I built an eval that runs 15 real developer tasks through coding agents. With a curated docs file, the small model went from 11% to 89%.
+- May 2024 to Jan 2026: Manager, Content Strategy and Knowledge Management, Splunk. I led a team of 6 technical writers across time zones.
+- Sep 2020 to May 2024: Senior Staff Technical Writer, Splunk. I moved the docs to docs-as-code, and deployment frequency went up 30%.
+- Apr 2015 to Sep 2020: Workday. I built content systems for 10,000+ users in Student Financials, a regulated product domain.
+- Jul 2026: Claude Dojo intensive. About 70 people in one two-day hands-on Claude Code intensive on July 11 and 12, which I taught with the other instructors.
+- Jul 2026 to present: Coworkers at Salesforce. I teach AI to my coworkers and give lightning talks.
+- 2022: The Limitations of Language. A lightning talk I gave at Splunk.
+- Undated: Mental Models for Decision Making. I have given my workshop, Mental Models for Decision Making, to more than 200 conference attendees.
+- Ongoing: Ministry. For years I have taught live rooms as a minister.
+- Apr 2026: Fold. Events, attendance, and follow-up for student organizations, with questions asked in plain English. The first version dates from April 2026, and I redesigned it in September 2026.
+- Jul 2026: Verse Blaster. A scripture memory game. You type the first letter of each word. 167 passages.
+- Jul 2026: Personal operations system. Scheduled Claude Code jobs that write a morning brief and file my notes, and report their own failures the next morning.
+- Aug 2026: The Pilgrim's Road. A walking game where each Bible chapter is a station. Every asset was modeled by script in Blender, running headless.
+- Sep 2026: Hook Scribe 2. A scripture memory app, rebuilt from scratch. A Galatians study section followed in October.
+- Sep 2026: Sword of Sanctuary. A scripture action game in three.js, built on 831 hand-written chapter hooks. Its 31 maps were made live in Blender through MCP.
+- Sep 2026: Pixel Pals: Bible Isles. A Bible-flow game with six islands and 57 original creatures, modeled in Blender through MCP.
+- Sep 2026: Pal Kart. A kart racer with Bible-quiz item boxes, built by five parallel agents working from shared specs.
+- Oct 2026: Sword of Sanctuary: Matthew. A survivors-style memory game for the Gospel of Matthew. You collect each chapter’s words as you play.
+- Undated: QuickRamp. Day-by-day onboarding plans for new hires at small medical clinics. I am a co-founder. Repository created April 2026.

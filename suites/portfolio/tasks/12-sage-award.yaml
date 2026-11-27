@@ -1,0 +1,7 @@
+id: sage-award
+question: >-
+  SAGE, Andrew Yu's hackathon project at Splunk, placed second overall. Which
+  other award did it win at the same hackathon?
+grade:
+  - regex: "people'?s'? choice"
+evidence: ["It won the People's Choice Award and placed second overall"]

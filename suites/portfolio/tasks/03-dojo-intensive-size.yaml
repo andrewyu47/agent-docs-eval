@@ -1,0 +1,9 @@
+id: dojo-intensive-size
+question: >-
+  About how many people were in the two-day Claude Dojo intensive Andrew Yu
+  helped teach in July 2026? Put only the number on the ANSWER line.
+grade:
+  - number: 70
+  # 103, the total taught across Claude Dojo, is the tempting wrong answer.
+  - none_of: ["103"]
+evidence: ["About 70 of the 103 came to one two-day intensive in July 2026"]

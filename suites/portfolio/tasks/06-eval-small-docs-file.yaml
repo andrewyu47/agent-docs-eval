@@ -1,0 +1,12 @@
+id: eval-small-docs-file
+question: >-
+  In the docs eval Andrew Yu describes in his case study "The score that lied",
+  what share of runs passed for the small model with the curated docs file?
+  Put only the percentage on the ANSWER line.
+grade:
+  # 40 of 45 is 88.9%, so a rounded or unrounded answer passes.
+  - number: 89
+    tolerance: 0.5
+  # 100%, the large model's score in the same row, is the tempting wrong answer.
+  - none_of: ["100"]
+evidence: ["| Curated docs file | 89% | 100% |"]

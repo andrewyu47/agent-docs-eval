@@ -1,0 +1,9 @@
+# Your own runs stay local. The demo run is published as the example.
+results/*
+!results/portfolio/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*

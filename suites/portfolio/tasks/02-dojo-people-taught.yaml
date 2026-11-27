@@ -1,0 +1,9 @@
+id: dojo-people-taught
+question: >-
+  How many people has Andrew Yu, with the other Claude Dojo instructors,
+  taught to build with Claude Code? Put only the number on the ANSWER line.
+grade:
+  - number: 103
+  # The intensive's "about 70" is the tempting wrong answer.
+  - none_of: ["70"]
+evidence: ["taught 103 people to build with Claude Code"]

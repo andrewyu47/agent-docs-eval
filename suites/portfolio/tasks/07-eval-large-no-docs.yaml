@@ -1,0 +1,11 @@
+id: eval-large-no-docs
+question: >-
+  In the docs eval Andrew Yu describes in his case study "The score that lied",
+  what share of runs passed for the large model with no docs at all? Put only
+  the percentage on the ANSWER line.
+grade:
+  - number: 84
+    tolerance: 0.5
+  # 11%, the small model's score with no docs, is the tempting wrong answer.
+  - none_of: ["11"]
+evidence: ["| No docs | 11% | 84% |"]

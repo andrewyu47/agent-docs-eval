@@ -1,0 +1,9 @@
+id: dojo-videos
+question: >-
+  How many lesson videos does the Claude Dojo curriculum that Andrew Yu
+  co-authored have? Put only the number on the ANSWER line.
+grade:
+  - number: 46
+  # 49, the number of lessons, is the tempting wrong answer.
+  - none_of: ["49"]
+evidence: ["46 lesson videos"]

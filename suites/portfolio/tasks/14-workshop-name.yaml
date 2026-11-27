@@ -1,0 +1,5 @@
+id: workshop-name
+question: What is the name of the workshop Andrew Yu gives to conference attendees?
+grade:
+  - regex: "mental models for decision[- ]making"
+evidence: ["my workshop, Mental Models for Decision Making"]

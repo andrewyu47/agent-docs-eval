@@ -1,0 +1,7 @@
+id: eval-total-runs
+question: >-
+  How many runs in total did the docs eval in Andrew Yu's case study "The
+  score that lied" make? Put only the number on the ANSWER line.
+grade:
+  - number: 360
+evidence: ["That is 360 runs"]

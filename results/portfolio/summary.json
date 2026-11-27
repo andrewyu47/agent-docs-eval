@@ -1,0 +1,410 @@
+{
+  "models": [
+    {
+      "id": "claude-haiku-5-5",
+      "alias": "small"
+    },
+    {
+      "id": "claude-opus-5-5",
+      "alias": "large"
+    }
+  ],
+  "conditions": [
+    "none",
+    "docs-file",
+    "web-fetch",
+    "mcp"
+  ],
+  "tasks": 14,
+  "runs": 3,
+  "cells_finished": 336,
+  "cells_unfinished": 0,
+  "table": [
+    {
+      "model": "claude-haiku-5-5",
+      "model_alias": "small",
+      "condition": "none",
+      "passed": 0,
+      "total": 42,
+      "rate": 0.0,
+      "run_rates": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "run_min": 0.0,
+      "run_max": 0.0,
+      "tasks": 14,
+      "requests": 42,
+      "unfinished": 0,
+      "unfinished_reasons": {},
+      "missing_answer_line": 0,
+      "refusals": 0,
+      "tool_calls": 0
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_alias": "small",
+      "condition": "docs-file",
+      "passed": 42,
+      "total": 42,
+      "rate": 1.0,
+      "run_rates": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "run_min": 1.0,
+      "run_max": 1.0,
+      "tasks": 14,
+      "requests": 42,
+      "unfinished": 0,
+      "unfinished_reasons": {},
+      "missing_answer_line": 0,
+      "refusals": 0,
+      "tool_calls": 0
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_alias": "small",
+      "condition": "web-fetch",
+      "passed": 39,
+      "total": 42,
+      "rate": 0.9285714285714286,
+      "run_rates": {
+        "1": 0.9285714285714286,
+        "2": 1.0,
+        "3": 0.8571428571428571
+      },
+      "run_min": 0.8571428571428571,
+      "run_max": 1.0,
+      "tasks": 14,
+      "requests": 42,
+      "unfinished": 0,
+      "unfinished_reasons": {},
+      "missing_answer_line": 0,
+      "refusals": 0,
+      "tool_calls": 84,
+      "tool_errors": 18,
+      "cells_without_tool_success": 3
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "model_alias": "small",
+      "condition": "mcp",
+      "passed": 42,
+      "total": 42,
+      "rate": 1.0,
+      "run_rates": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "run_min": 1.0,
+      "run_max": 1.0,
+      "tasks": 14,
+      "requests": 42,
+      "unfinished": 0,
+      "unfinished_reasons": {},
+      "missing_answer_line": 0,
+      "refusals": 0,
+      "tool_calls": 74,
+      "tool_errors": 0,
+      "cells_without_tool_success": 0
+    },
+    {
+      "model": "claude-opus-5-5",
+      "model_alias": "large",
+      "condition": "none",
+      "passed": 0,
+      "total": 42,
+      "rate": 0.0,
+      "run_rates": {
+        "1": 0.0,
+        "2": 0.0,
+        "3": 0.0
+      },
+      "run_min": 0.0,
+      "run_max": 0.0,
+      "tasks": 14,
+      "requests": 42,
+      "unfinished": 0,
+      "unfinished_reasons": {},
+      "missing_answer_line": 0,
+      "refusals": 0,
+      "tool_calls": 0
+    },
+    {
+      "model": "claude-opus-5-5",
+      "model_alias": "large",
+      "condition": "docs-file",
+      "passed": 42,
+      "total": 42,
+      "rate": 1.0,
+      "run_rates": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "run_min": 1.0,
+      "run_max": 1.0,
+      "tasks": 14,
+      "requests": 42,
+      "unfinished": 0,
+      "unfinished_reasons": {},
+      "missing_answer_line": 0,
+      "refusals": 0,
+      "tool_calls": 0
+    },
+    {
+      "model": "claude-opus-5-5",
+      "model_alias": "large",
+      "condition": "web-fetch",
+      "passed": 42,
+      "total": 42,
+      "rate": 1.0,
+      "run_rates": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "run_min": 1.0,
+      "run_max": 1.0,
+      "tasks": 14,
+      "requests": 42,
+      "unfinished": 0,
+      "unfinished_reasons": {},
+      "missing_answer_line": 0,
+      "refusals": 0,
+      "tool_calls": 62,
+      "tool_errors": 0,
+      "cells_without_tool_success": 0
+    },
+    {
+      "model": "claude-opus-5-5",
+      "model_alias": "large",
+      "condition": "mcp",
+      "passed": 42,
+      "total": 42,
+      "rate": 1.0,
+      "run_rates": {
+        "1": 1.0,
+        "2": 1.0,
+        "3": 1.0
+      },
+      "run_min": 1.0,
+      "run_max": 1.0,
+      "tasks": 14,
+      "requests": 42,
+      "unfinished": 0,
+      "unfinished_reasons": {},
+      "missing_answer_line": 0,
+      "refusals": 0,
+      "tool_calls": 55,
+      "tool_errors": 0,
+      "cells_without_tool_success": 0
+    }
+  ],
+  "per_task": {
+    "current-role": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "dojo-intensive-size": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "dojo-lessons": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "dojo-people-taught": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "dojo-videos": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "eval-large-model": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "2/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "eval-large-no-docs": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "eval-small-docs-file": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "eval-small-mcp": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "eval-total-runs": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "2/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "ix-council-writers": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "pinecone-start": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "sage-award": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    },
+    "workshop-name": {
+      "small": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "2/3",
+        "mcp": "3/3"
+      },
+      "large": {
+        "none": "0/3",
+        "docs-file": "3/3",
+        "web-fetch": "3/3",
+        "mcp": "3/3"
+      }
+    }
+  },
+  "docs_file_hashes": [
+    "b7ea698c8bad38d674d23d1f77ce335bd1d4f82194a5688dc7029666c80ebfd4"
+  ],
+  "warnings": []
+}

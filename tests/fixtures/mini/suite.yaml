@@ -1,0 +1,10 @@
+name: mini
+docs_file:
+  url: https://docs.example.com/llms-full.txt
+  path: docs-file.txt
+site:
+  domain: docs.example.com
+  start_url: https://docs.example.com
+mcp:
+  url: https://docs.example.com/mcp
+system_prompt: You answer questions about the Widget API.

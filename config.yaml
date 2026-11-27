@@ -1,0 +1,69 @@
+# Run settings for agent-docs-eval.
+#
+# Every model id, tool type string, and beta header the harness sends lives in
+# this file, so when the API moves you change one place. docs/NOTES.md says
+# where each value came from and when it was checked.
+#
+# Start a new results file after you change anything here. The report warns
+# when it finds rows made under different settings, but it cannot fix them.
+
+models:
+  # The two models a run compares by default. Override on the command line
+  # with --models small,large or with full ids.
+  small:
+    id: claude-haiku-5-5
+    effort: medium
+    context_window: 1000000
+    # Prompts over this many tokens are billed at a higher rate on this model.
+    long_prompt_tokens: 100000
+  large:
+    id: claude-opus-5-5
+    effort: medium
+    context_window: 1000000
+
+request:
+  # Non-streaming requests. Thinking is on by default for both models and is
+  # not configured here; effort above is the only depth control. Thinking
+  # counts toward max_tokens. Keep this at 21,333 or below: above that the
+  # SDK requires streaming and raises before it sends anything.
+  max_tokens: 16000
+  # How many times one web-fetch or mcp cell may resend after stop_reason
+  # "pause_turn" (a long server-tool turn). Each resend is a billed request.
+  max_continuations: 3
+
+web_fetch:
+  tool_type: web_fetch_20260318
+  # ["direct"]: the model reads each fetched page itself. Leave this out for
+  # this version's default, where the model fetches from code it writes in a
+  # sandbox and reads only what that code prints (dynamic filtering). Models
+  # without programmatic tool calling need ["direct"].
+  allowed_callers: ["direct"]
+  # false: fetch the live page, not Anthropic's cached copy, so this condition
+  # reads the same site the docs file was linted against.
+  use_cache: false
+  max_uses: 8
+  max_content_tokens: 20000
+
+mcp:
+  # mcp-client-2026-09-15 includes everything in mcp-client-2025-11-20 and is
+  # accepted on the Claude API, the only platform this harness runs against.
+  beta: mcp-client-2026-09-15
+  server_name: docs
+
+runner:
+  concurrency: 4
+  retry_attempts: 5
+  backoff_base_seconds: 2.0
+  # Also the longest the runner will wait on a retry-after header.
+  backoff_max_seconds: 60.0
+
+estimate:
+  # Rough numbers for "plan". They are assumptions, not measurements.
+  # Both default models use the tokenizer that counts the same text as about
+  # 30 percent more tokens than older models, which were near 4 characters per
+  # token, so about 3 here. Source:
+  # https://platform.claude.com/docs/en/models/haiku-5-5/overview
+  chars_per_token: 3
+  output_tokens_per_request: 1500
+  web_fetch_tokens_per_request: 15000
+  mcp_tokens_per_request: 4000

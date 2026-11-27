@@ -1,0 +1,5 @@
+id: pinecone-start
+question: In what month and year did Andrew Yu start as a contract technical writer at Pinecone?
+grade:
+  - regex: "feb(ruary)?\\.?,? (of )?2026|2026-02"
+evidence: ["Feb 2026 to Jul 2026: Technical Writer (contract), Pinecone"]
